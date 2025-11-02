@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Attractive Animated Form</title>
+<style>
+  /* Background gradient with subtle animation */
+  @keyframes bgGradient {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Fade and slide in form */
+  @keyframes fadeSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Pulse glow on submit hover */
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 8px 0 rgba(72, 187, 120, 0.7);
+    }
+    50% {
+      box-shadow: 0 0 20px 6px rgba(72, 187, 120, 0.4);
+    }
+  }
+
+  /* Reset button hover shadow */
+  @keyframes pulseRed {
+    0%, 100% {
+      box-shadow: 0 0 8px 0 rgba(244, 67, 54, 0.7);
+    }
+    50% {
+      box-shadow: 0 0 20px 6px rgba(244, 67, 54, 0.4);
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    background: linear-gradient(-45deg, #667eea, #764ba2, #6b8dd6, #8a4baf);
+    background-size: 400% 400%;
+    animation: bgGradient 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  form {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.15),
+      0 0 15px rgba(102, 126, 234, 0.3);
+    max-width: 420px;
+    width: 100%;
+    animation: fadeSlideIn 1s ease forwards;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 700;
+    color: #4a4a4a;
+    letter-spacing: 1.2px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+
+  label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #555;
+    font-size: 0.95rem;
+  }
+
+  input[type="text"] {
+    padding: 12px 15px;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    outline-offset: 2px;
+  }
+
+  input[type="text"]:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+    outline: none;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+  }
+
+  button {
+    flex: 1;
+    padding: 14px 0;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin: 0 8px;
+  }
+
+  button:first-child {
+    background-color: #48bb78; /* green */
+    color: white;
+  }
+
+  button:first-child:hover {
+    background-color: #38a169;
+    animation: pulseGlow 1.5s infinite;
+  }
+
+  button:last-child {
+    background-color: #f56565; /* red */
+    color: white;
+  }
+
+  button:last-child:hover {
+    background-color: #c53030;
+    animation: pulseRed 1.5s infinite;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    form {
+      padding: 30px 25px;
+    }
+    .buttons {
+      flex-direction: column;
+    }
+    button {
+      margin: 8px 0;
+    }
+  }
+</style>
+</head>
+<body>
+<form action="res" method="post" novalidate>
+  <h2>Register Your Details</h2>
+  <div class="field-group">
+    <label for="uname">Username</label>
+    <input type="text" id="uname" name="uname" required />
+  </div>
+  <div class="field-group">
+    <label for="pass">Password</label>
+    <input type="text" id="pass" name="pass" required />
+  </div>
+  <div class="field-group">
+    <label for="fname">Firstname</label>
+    <input type="text" id="fname" name="fname" />
+  </div>
+  <div class="field-group">
+    <label for="lname">Lastname</label>
+    <input type="text" id="lname" name="lname" />
+  </div>
+  <div class="field-group">
+    <label for="mailid">Mail ID</label>
+    <input type="text" id="mailid" name="mailid" />
+  </div>
+  <div class="field-group">
+    <label for="address">Address</label>
+    <input type="text" id="address" name="addr" />
+  </div>
+  <div class="field-group">
+    <label for="phone">Phone Number</label>
+    <input type="text" id="phone" name="phon" />
+  </div>
+  <div class="buttons">
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </div>
+</form>
+</body>
+</html>
